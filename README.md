@@ -1,8 +1,8 @@
-# MATLAB Scripts – TDK 2026
+# MATLAB Scripts – TDK 2026 and ThesisWork
 
-This repository contains the MATLAB scripts used for data processing and analysis in my TDK, *Brain Temperature Changes During Epileptic Seizures in Freely Moving Mice*.
+This repository contains the MATLAB scripts used for data processing and analysis in my TDK and MSc Thesis Work on brain temperature changes during epileptic seizure-induction experiments.
 
-The measurements were performed on two animals (TE2 and TE9). The scripts are organized below according to the different parts of the analysis.
+The temperature, LFP, and local heating analyses were performed using two animals (TE2 and TE9). The longitudinal impedance analysis includes four animals (TE2, TE9, OMN1+, and TE10). The scripts are organized below according to the different parts of the analysis.
 
 ## Temperature analysis
 
