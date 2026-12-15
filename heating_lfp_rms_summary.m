@@ -26,8 +26,8 @@ colors = [0.45 0.45 0.45; ...
 W_channels = [1 2 7 8];
 Si_channels = [3 4 5 6];
 
-groups = {W_channels,Si_channels};
-groupNames = {'W','Si'};
+groups = {W_channels,Pt_channels};
+groupNames = {'W','Pt'};
 
 % Mean RMS ratio for each recording and channel
 [G,rec,animal,current,channel] = findgroups( ...
@@ -52,7 +52,7 @@ summary = table(animal,current,channel,avg,sd,n, ...
     'VariableNames',{'Animal','Current_mA','Channel', ...
     'Mean_RMS_ratio','SD_RMS_ratio','N'});
 
-% Plot W and Si electrodes separately
+% Plot W and Pt electrodes separately
 for g = 1:2
 
     fig = figure('Color','w','Position',[100 100 1100 750]);
