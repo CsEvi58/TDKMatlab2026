@@ -24,7 +24,7 @@ colors = [0.45 0.45 0.45; ...
 
 % Electrode groups
 W_channels = [1 2 7 8];
-Si_channels = [3 4 5 6];
+Pt_channels = [3 4 5 6];
 
 groups = {W_channels,Pt_channels};
 groupNames = {'W','Pt'};
