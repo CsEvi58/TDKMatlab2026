@@ -9,16 +9,24 @@ if isequal(folder1,0), return, end
 folder2 = uigetdir(pwd,'Choose TE9 impedance folder');
 if isequal(folder2,0), return, end
 
-folders = {folder1,folder2};
-animals = {'TE2','TE9'};
+folder3 = uigetdir(pwd,'Choose OMN1+ impedance folder');
+if isequal(folder3,0), return, end
+
+folder4 = uigetdir(pwd,'Choose TE10 impedance folder');
+if isequal(folder4,0), return, end
+
+folders = {folder1,folder2,folder3,folder4};
+animals = {'TE2','TE9','OMN1+','TE10'};
 
 colors = [0.45 0.45 0.45; ...
-          0.10 0.40 0.75];
+          0.10 0.40 0.75; ...
+          0.20 0.60 0.35; ...
+          0.80 0.35 0.25];
 
 % Read impedance measurements
 allData = table();
 
-for a = 1:2
+for a = 1:4
 
     files = dir(fullfile(folders{a},'**', ...
         [animals{a} '_Z_1kHz_*.csv']));
@@ -69,18 +77,24 @@ allData = sortrows(allData,{'Animal','Date','Channel'});
 
 % Electrode groups
 W_channels = {'A-008','A-010','A-021','A-023'};
-Si_channels = {'A-014','A-015','A-016','A-017'};
+Pt_channels = {'A-014','A-015','A-016','A-017'};
 
-groups = {W_channels,Si_channels};
-groupNames = {'W','Si'};
+groups = {W_channels,Pt_channels};
+groupNames = {'W','Pt'};
 
 % Maximum displayed impedance in kOhm
 % Larger values are marked with stars
-yLimits = [1000 2000];
-
+% Rows: TE2, TE9, OMN1+, TE10
+% Columns: W, Pt
+yLimits = [
+    1000 2000;   % TE2
+    1000 2000;   % TE9
+    1000 2000;   % OMN1+
+    5000 9000    % TE10
+];
 
 % Plot impedance over time
-for a = 1:2
+for a = 1:4
 
     for g = 1:2
 
@@ -106,7 +120,7 @@ for a = 1:2
             impedance = data.Impedance_kOhm;
 
             % Find values above the displayed range
-            high = impedance > yLimits(g);
+            high = impedance > yLimits(a,g);
 
             % Show only values within the range
             impedance(high) = NaN;
@@ -119,7 +133,7 @@ for a = 1:2
 
             % Mark high values with stars
             plot(dates(high), ...
-                0.95*yLimits(g)*ones(sum(high),1),'*', ...
+                0.95*yLimits(a,g)*ones(sum(high),1),'*', ...
                 'Color',colors(a,:), ...
                 'MarkerSize',10, ...
                 'LineWidth',1.2);
@@ -128,7 +142,7 @@ for a = 1:2
             xlabel('Date')
             ylabel('Impedance at 1 kHz (k\Omega)')
 
-            ylim([0 yLimits(g)])
+            ylim([0 yLimits(a,g)])
 
             grid on
             box off
@@ -147,9 +161,8 @@ for a = 1:2
 
 end
 
-
 % Save data
 writetable(allData,fullfile(folder1, ...
-    'impedance_all.csv'));
+    'impedance_all_4animals.csv'));
 
 disp('Impedance analysis completed.')
